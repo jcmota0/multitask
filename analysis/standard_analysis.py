@@ -4,7 +4,8 @@ from __future__ import division
 
 import numpy as np
 import matplotlib.pyplot as plt
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 from task import generate_trials, rule_name
 from network import Model

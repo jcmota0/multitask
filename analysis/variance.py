@@ -11,7 +11,8 @@ import pickle
 from collections import OrderedDict
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 from task import *
 from network import Model

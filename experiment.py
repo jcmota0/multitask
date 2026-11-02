@@ -165,7 +165,7 @@ def train_seq(i):
     keys = hp_ranges.keys()
     dims = [len(hp_ranges[k]) for k in keys]
     n_max = np.prod(dims)
-    indices = np.unravel_index(i % n_max, dims=dims)
+    indices = np.unravel_index(i % n_max, shape=dims)
 
     # Set up new hyperparameter
     hp = dict()
@@ -205,7 +205,7 @@ def train_vary_hp_seq(i):
     keys = hp_ranges.keys()
     dims = [len(hp_ranges[k]) for k in keys]
     n_max = np.prod(dims)
-    indices = np.unravel_index(i % n_max, dims=dims)
+    indices = np.unravel_index(i % n_max, shape=dims)
 
     # Set up new hyperparameter
     hp = dict()
@@ -254,7 +254,7 @@ def train_vary_hp(i):
     keys = hp_ranges.keys()
     dims = [len(hp_ranges[k]) for k in keys]
     n_max = np.prod(dims)
-    indices = np.unravel_index(i % n_max, dims=dims)
+    indices = np.unravel_index(i % n_max, shape=dims)
 
     # Set up new hyperparameter
     hp = dict()
@@ -281,7 +281,7 @@ def _base_vary_hp_mante(i, hp_ranges, base_name):
     keys = hp_ranges.keys()
     dims = [len(hp_ranges[k]) for k in keys]
     n_max = np.prod(dims)
-    indices = np.unravel_index(i % n_max, dims=dims)
+    indices = np.unravel_index(i % n_max, shape=dims)
 
     # Set up new hyperparameter
     hp = dict()

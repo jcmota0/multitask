@@ -6,7 +6,8 @@ import os
 import numpy as np
 import pickle
 
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 from tensorflow.python.platform import tf_logging as logging
 from tensorflow.python.ops import variable_scope as vs
 from tensorflow.python.ops import array_ops
@@ -555,10 +556,10 @@ class Model(object):
                 n_rnn, hp['alpha'],
                 sigma_rec=hp['sigma_rec'], activation=f_act)
         elif hp['rnn_type'] == 'LSTM':
-            cell = tf.contrib.rnn.LSTMCell(n_rnn, activation=f_act)
+            cell = tf.nn.rnn_cell.LSTMCell(n_rnn, activation=f_act)
 
         elif hp['rnn_type'] == 'GRU':
-            cell = tf.contrib.rnn.GRUCell(n_rnn, activation=f_act)
+            cell = tf.nn.rnn_cell.GRUCell(n_rnn, activation=f_act)
         else:
             raise NotImplementedError("""rnn_type must be one of LeakyRNN,
                     LeakyGRU, EILeakyGRU, LSTM, GRU

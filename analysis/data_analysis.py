@@ -864,7 +864,7 @@ def plot_fracvar_hist_byhp(hp_vary, save_name=None, mode='all_var', legend=True)
             raise ValueError('Unknown mode')
 
         bin_size = bins_edge[1] - bins_edge[0]
-        hist_tmp = hist_tmp.astype(np.float)
+        hist_tmp = hist_tmp.astype(float)
         hist_density = (hist_tmp.T / hist_tmp.sum(axis=1)).T
 
         hist = np.median(hist_density, axis=0)

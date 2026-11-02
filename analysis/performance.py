@@ -17,7 +17,8 @@ import scipy.stats as stats
 from scipy.optimize import curve_fit, minimize
 import matplotlib.pyplot as plt
 
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 from task import generate_trials, rule_name, get_dist
 from network import Model
