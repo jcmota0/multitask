@@ -84,7 +84,7 @@ class Analysis(object):
         labels_list = list()
         for n_cluster in n_clusters:
             # clustering = AgglomerativeClustering(n_cluster, affinity='cosine', linkage='average')
-            clustering = KMeans(n_cluster, algorithm='full', n_init=20, random_state=0)
+            clustering = KMeans(n_cluster, algorithm='lloyd', n_init=20, random_state=0)
             clustering.fit(X) # n_samples, n_features = n_units, n_rules/n_epochs
             labels = clustering.labels_ # cluster labels
 
