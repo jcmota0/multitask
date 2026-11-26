@@ -505,6 +505,16 @@ class Model(object):
             self.cost_reg += hp['l2_weight'] * tf.add_n(
                 [tf.nn.l2_loss(v) for v in self.weight_list])
 
+        # Wiring costs on the recurrent weights only, from Achterberg et al. (2023).
+        # SE1_sWc is the authors' unchanged seRNN cost (authors_code.py must be importable).
+        if hp.get('se_weight', 0) > 0:
+            from authors_code import SE1_sWc
+            se = SE1_sWc(se1=hp['se_weight'], neuron_num=hp['n_rnn'],
+                         network_structure=tuple(hp['se_grid']))
+            self.cost_reg += se(self.w_rec)
+        if hp.get('l1_rec', 0) > 0:
+            self.cost_reg += tf.keras.regularizers.L1(hp['l1_rec'])(self.w_rec)
+
         # Create an optimizer.
         if 'optimizer' not in hp or hp['optimizer'] == 'adam':
             self.opt = tf.train.AdamOptimizer(
