@@ -163,6 +163,12 @@ def do_eval(sess, model, log, rule_train):
     perf_tests_min = np.min([log['perf_'+r][-1] for r in rule_tmp])
     log['perf_min'].append(perf_tests_min)
 
+    # Stop before saving if training has broken down, so the last good network is kept
+    costs = [log['cost_'+r][-1] + log['creg_'+r][-1] for r in rule_tmp]
+    if not np.all(np.isfinite(costs)):
+        raise FloatingPointError('Non-finite cost at trial {:d}; the last saved network '
+                                 'is kept'.format(log['trials'][-1]))
+
     # Saving the model
     model.save()
     tools.save_log(log)

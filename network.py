@@ -507,11 +507,19 @@ class Model(object):
 
         # Wiring costs on the recurrent weights only, from Achterberg et al. (2023).
         # SE1_sWc is the authors' unchanged seRNN cost (authors_code.py must be importable).
+        # The seRNN cost sees only the connections between units. Self-connections are
+        # replaced before the cost, so they get no gradient from it. Otherwise SE1_sWc
+        # rewards every self-connection (it raises the unit's row sum, which shrinks the
+        # unit's communicability at zero wiring cost), they grow without limit and the
+        # network's activity eventually overflows to NaN.
         if hp.get('se_weight', 0) > 0:
             from authors_code import SE1_sWc
-            se = SE1_sWc(se1=hp['se_weight'], neuron_num=hp['n_rnn'],
+            n_rnn = hp['n_rnn']
+            se = SE1_sWc(se1=hp['se_weight'], neuron_num=n_rnn,
                          network_structure=tuple(hp['se_grid']))
-            self.cost_reg += se(self.w_rec)
+            # A tiny diagonal keeps every row sum above 0 (rows are all 0 at the 'diag'
+            # initialisation). It costs nothing: SE1_sWc zeroes the communicability diagonal.
+            self.cost_reg += se(tf.linalg.set_diag(self.w_rec, tf.fill([n_rnn], 1e-6)))
         if hp.get('l1_rec', 0) > 0:
             self.cost_reg += tf.keras.regularizers.L1(hp['l1_rec'])(self.w_rec)
 
